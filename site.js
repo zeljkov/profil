@@ -1,5 +1,13 @@
-// Theme: dark by default, remembered per browser.
-// The header link names the theme you switch to: "light-side" on dark pages, "dark-side" on light pages.
+(function () {
+  var p = location.pathname;
+  if (!/\/(index\.html)?$/.test(p)) return;
+  if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+  try { if (sessionStorage.getItem('landed')) return; sessionStorage.setItem('landed', '1'); } catch (e) {}
+  var pages = ['index.html', 'records.html', 'projects.html', 'resume.html', 'profile.html'];
+  var pick = pages[Math.floor(Math.random() * pages.length)];
+  if (pick !== 'index.html') location.replace(pick);
+})();
+
 (function () {
   var root = document.documentElement;
   var saved = null;
