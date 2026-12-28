@@ -1,11 +1,20 @@
+// Random landing page, disabled for now:
+// (function () {
+//   var p = location.pathname;
+//   if (!/\/(index\.html)?$/.test(p)) return;
+//   if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+//   try { if (sessionStorage.getItem('landed')) return; sessionStorage.setItem('landed', '1'); } catch (e) {}
+//   var pages = ['index.html', 'records.html', 'projects.html', 'resume.html', 'profile.html'];
+//   var pick = pages[Math.floor(Math.random() * pages.length)];
+//   if (pick !== 'index.html') location.replace(pick);
+// })();
+
+// Default landing page for now: opening the bare domain shows hello.
+// Logline stays reachable from the menu (index.html).
 (function () {
-  var p = location.pathname;
-  if (!/\/(index\.html)?$/.test(p)) return;
+  if (!/\/$/.test(location.pathname)) return;
   if (document.referrer && new URL(document.referrer).origin === location.origin) return;
-  try { if (sessionStorage.getItem('landed')) return; sessionStorage.setItem('landed', '1'); } catch (e) {}
-  var pages = ['index.html', 'records.html', 'projects.html', 'resume.html', 'profile.html'];
-  var pick = pages[Math.floor(Math.random() * pages.length)];
-  if (pick !== 'index.html') location.replace(pick);
+  location.replace('hello.html');
 })();
 
 (function () {

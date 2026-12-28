@@ -196,3 +196,6 @@ a:focus-visible, input:focus-visible { outline: 1px dotted var(--text-strong); o
   .profile.clients { flex: 1; }
   .profile.clients > tbody > tr > td.chart-cell { width: auto; vertical-align: bottom; padding-bottom: 0; }
 }
+
+.comment.postcard { max-width: none; padding-right: 26px; overflow: visible; contain: inline-size; }
+.postcard img { display: block; width: 100%; max-width: 600px; height: auto; margin: 8px auto 0; }
